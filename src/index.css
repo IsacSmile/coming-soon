@@ -1,0 +1,9 @@
+/* Global reset — place in src/index.css and import in main.jsx */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+

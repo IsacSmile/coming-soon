@@ -8,10 +8,10 @@
 .text-type__display {
   /* min-width keeps layout stable while text is empty */
   min-width: 1ch;
+  color: #fff;
 }
 
 .text-type__cursor {
   margin-left: 2px;
   opacity: 1;
-  color: cyan;
 }

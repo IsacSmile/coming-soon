@@ -1,37 +1,52 @@
-import GlitchText from './component/GlitchText';
-import TextType from './component/TextType';
+import React, { useState } from 'react';
+import Navbar from './components/Navbar';
+import Hero from './components/Hero';
+import WorkflowShowcase from './components/WorkflowShowcase';
+import AutomationEcosystem from './components/AutomationEcosystem';
+import CodeInspector from './components/CodeInspector';
+import AuditWidget from './components/AuditWidget';
+import ToolShowcase from './components/ToolShowcase';
+import VideoTestimonials from './components/VideoTestimonials';
+import CaseStudies from './components/CaseStudies';
+import Pricing from './components/Pricing';
+import FaqSection from './components/FaqSection';
+import FinalCta from './components/FinalCta';
+import Footer from './components/Footer';
+import LeadCaptureModal from './components/LeadCaptureModal';
 
+export default function App() {
+  const [isDemoModalOpen, setIsDemoModalOpen] = useState(false);
 
-import './App.css';
+  const openDemoModal = () => setIsDemoModalOpen(true);
+  const closeDemoModal = () => setIsDemoModalOpen(false);
 
-function App() {
   return (
-    <div className="app-container">
-      <div className="hero">
-        <GlitchText
-          speed={1}
-          enableShadows
-          enableOnHover={false}
-        >
-          Thrine Media
-        </GlitchText>
+    <div className="flowpilot-app" style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column', position: 'relative', backgroundColor: '#09090B', overflowX: 'hidden' }}>
+      
+      {/* Header & Navigation */}
+      <Navbar onOpenDemoModal={openDemoModal} />
 
-        <div className="subtitle">
-          <TextType
-            text={[
-              'Deploying Soon...',
-              'Worth the wait, Hiring Soon...',
-            ]}
-            typingSpeed={100}
-            pauseDuration={1000}
-            deletingSpeed={100}
-            cursorChar="_"
-            showCursor={true}
-          />
-        </div>
-      </div>
+      {/* Main Content Sections */}
+      <main style={{ flex: 1 }}>
+        <Hero onOpenDemoModal={openDemoModal} />
+        <WorkflowShowcase onOpenDemoModal={openDemoModal} />
+        <AutomationEcosystem onOpenDemoModal={openDemoModal} />
+        <CodeInspector />
+        <AuditWidget onOpenDemoModal={openDemoModal} />
+        <ToolShowcase />
+        <VideoTestimonials onOpenDemoModal={openDemoModal} />
+        <CaseStudies onOpenDemoModal={openDemoModal} />
+        <Pricing onOpenDemoModal={openDemoModal} />
+        <FaqSection onOpenDemoModal={openDemoModal} />
+        <FinalCta onOpenDemoModal={openDemoModal} />
+      </main>
+
+      {/* Footer */}
+      <Footer onOpenDemoModal={openDemoModal} />
+
+      {/* Lead Capture & Calendly Booking Modal Drawer */}
+      <LeadCaptureModal isOpen={isDemoModalOpen} onClose={closeDemoModal} />
+
     </div>
   );
 }
-
-export default App;

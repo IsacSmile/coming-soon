@@ -1,18 +1,16 @@
 import React, { useState } from 'react';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
-import TrustSocialProof from './components/TrustSocialProof';
 import ProblemSection from './components/ProblemSection';
 import Services from './components/Services';
 import WorkflowShowcase from './components/WorkflowShowcase';
-import ResultsSection from './components/ResultsSection';
+import BeforeAfterSection from './components/BeforeAfterSection';
+import AutomationLab from './components/AutomationLab';
 import Process from './components/Process';
-import CaseStudies from './components/CaseStudies';
-import ToolShowcase from './components/ToolShowcase';
 import WhyUsSection from './components/WhyUsSection';
-import AboutSection from './components/AboutSection';
-import AuditCtaSection from './components/AuditCtaSection';
+import ToolShowcase from './components/ToolShowcase';
 import FaqSection from './components/FaqSection';
+import AuditCtaSection from './components/AuditCtaSection';
 import Footer from './components/Footer';
 import LeadCaptureModal from './components/LeadCaptureModal';
 
@@ -25,7 +23,7 @@ export default function App() {
   return (
     <div className="thrine-media-app" style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column', position: 'relative', backgroundColor: '#09090B', overflowX: 'hidden' }}>
       
-      {/* JSON-LD Structured Data Schema for SEO */}
+      {/* Structured Data Schema for SEO */}
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -35,61 +33,55 @@ export default function App() {
             name: 'Thrine Media',
             url: 'https://thrine-media.vercel.app/',
             logo: 'https://thrine-media.vercel.app/logo.png',
-            description: 'Custom AI and n8n automation systems that eliminate repetitive work, connect your tools, and help your team focus on growth.',
+            description: 'We build custom AI + n8n automation systems that eliminate repetitive work, connect your existing tools, and help your team operate faster.',
             sameAs: []
           })
         }}
       />
 
-      {/* Header & Navigation */}
+      {/* Header Navigation */}
       <Navbar onOpenDemoModal={openDemoModal} />
 
-      {/* Main Content Sections (15 Master Prompt Sections) */}
+      {/* Main Homepage Sections (In Exact Prompt Order) */}
       <main style={{ flex: 1 }}>
-        {/* 1. Hero Section */}
+        {/* 1. Hero */}
         <Hero onOpenDemoModal={openDemoModal} />
 
-        {/* 2. Trust / Credibility Bar */}
-        <TrustSocialProof />
-
-        {/* 3. Problem Section */}
+        {/* 2. Business problems */}
         <ProblemSection />
 
-        {/* 4. What We Automate (8 Service Cards) */}
+        {/* 3. What we automate */}
         <Services onOpenDemoModal={openDemoModal} />
 
-        {/* 5. Visual Workflow Examples (3 Interactive Pipelines) */}
+        {/* 4. Automation in action */}
         <WorkflowShowcase onOpenDemoModal={openDemoModal} />
 
-        {/* 6. Results Section (Measurable Business Value) */}
-        <ResultsSection onOpenDemoModal={openDemoModal} />
+        {/* 5. Before vs After */}
+        <BeforeAfterSection onOpenDemoModal={openDemoModal} />
 
-        {/* 7. How It Works (5-Step Engineering Methodology) */}
+        {/* 6. Automation Lab */}
+        <AutomationLab onOpenDemoModal={openDemoModal} />
+
+        {/* 7. How it works */}
         <Process />
 
-        {/* 8. Real Problems. Automated Solutions. (Case Studies) */}
-        <CaseStudies onOpenDemoModal={openDemoModal} />
-
-        {/* 9. Technology Stack (Integrations) */}
-        <ToolShowcase />
-
-        {/* 10. Why Thrine Media (Differentiation) */}
+        {/* 8. Why Thrine Media */}
         <WhyUsSection onOpenDemoModal={openDemoModal} />
 
-        {/* 11. About Section */}
-        <AboutSection onOpenDemoModal={openDemoModal} />
+        {/* 9. Technology */}
+        <ToolShowcase />
 
-        {/* 12. Free Automation Audit CTA Banner */}
-        <AuditCtaSection onOpenDemoModal={openDemoModal} />
-
-        {/* 14. FAQ Section (9 Accordion Questions) */}
+        {/* 10. FAQ */}
         <FaqSection onOpenDemoModal={openDemoModal} />
+
+        {/* 11. Final CTA */}
+        <AuditCtaSection onOpenDemoModal={openDemoModal} />
       </main>
 
-      {/* 15. Professional Footer */}
+      {/* 12. Footer */}
       <Footer onOpenDemoModal={openDemoModal} />
 
-      {/* 13. Contact & Booking Modal Drawer */}
+      {/* Booking Modal */}
       <LeadCaptureModal isOpen={isDemoModalOpen} onClose={closeDemoModal} />
 
     </div>

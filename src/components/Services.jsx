@@ -1,63 +1,47 @@
 import React from 'react';
-import { Zap, Users, Database, Mail, MessageSquare, Sparkles, FileSearch, BarChart3, Workflow, ArrowRight } from 'lucide-react';
+import { Users, Database, MessageSquare, BarChart3, Sparkles, Workflow, ArrowRight } from 'lucide-react';
 
 export default function Services({ onOpenDemoModal }) {
   const serviceCards = [
     {
       id: 'lead-qual',
-      title: 'Lead Generation & Qualification',
+      title: 'Lead Qualification',
       icon: Users,
-      problem: 'Sales reps spend 15+ minutes per lead manually checking company background & fit.',
-      automation: 'Automated n8n workflow captures form entries, enriches company data via APIs, scores intent using AI, and routes qualified leads.',
-      outcome: 'Speed-to-lead drops under 60 seconds; reps talk only to sales-ready prospects.'
+      problem: 'Sales reps spend 15+ minutes per submission researching background company data.',
+      automation: 'Automatically research, score and route incoming leads via n8n & AI models.',
+      outcome: 'Sales reps focus exclusively on qualified, high-intent opportunities.'
     },
     {
-      id: 'crm-sync',
-      title: 'CRM Automation',
+      id: 'crm-sales',
+      title: 'CRM & Sales Automation',
       icon: Database,
       problem: 'Lead data gets lost or miscategorized across salespeople and disconnected tools.',
-      automation: 'Bi-directional sync between forms, WhatsApp, email, and CRMs (HubSpot, Salesforce, AccuLynx, Jobber).',
-      outcome: '100% data consistency without manual record updating.'
+      automation: 'Bi-directional sync between forms, email, WhatsApp, and CRMs (HubSpot, Salesforce).',
+      outcome: '100% CRM data accuracy without manual record updating.'
     },
     {
-      id: 'email-auto',
-      title: 'Email Automation',
-      icon: Mail,
-      problem: 'Prospects wait hours for emails or get generic cold templates.',
-      automation: 'AI reads lead specifics and drafts contextually tailored follow-ups dispatched automatically or via 1-click human approval.',
-      outcome: 'Dramatically higher reply rates and instant customer response.'
-    },
-    {
-      id: 'cust-support',
-      title: 'Customer Support AI',
+      id: 'customer-support',
+      title: 'Customer Support',
       icon: MessageSquare,
       problem: 'Support teams handle repetitive FAQ inquiries around the clock.',
-      automation: 'AI agent grounded in your company knowledge base responds instantly on web, email, or WhatsApp, escalating complex cases.',
-      outcome: '24/7 instant response with zero staff burn-out.'
+      automation: 'AI agent grounded in vector documentation drafts instant answers with 1-click human approval.',
+      outcome: '24/7 instant customer resolution with zero staff burn-out.'
     },
     {
-      id: 'ai-content',
-      title: 'AI Content Workflows',
-      icon: Sparkles,
-      problem: 'Creating blog posts, social updates, and audit reports takes hours of manual drafting.',
-      automation: 'Structured AI pipelines turn raw transcripts or topics into polished, brand-aligned content ready for human review.',
-      outcome: '10x content output without compromising quality or voice.'
-    },
-    {
-      id: 'data-extract',
-      title: 'Data Extraction & Scraping',
-      icon: FileSearch,
-      problem: 'Manually copying pricing lists, PDF invoices, or competitor data into sheets.',
-      automation: 'Autonomous scraper and OCR parser extract structured JSON directly into your database.',
-      outcome: 'Zero manual data entry errors and real-time market data.'
-    },
-    {
-      id: 'reporting',
-      title: 'Reporting & Dashboards',
+      id: 'data-reporting',
+      title: 'Data & Reporting',
       icon: BarChart3,
-      problem: 'Spending hours every Monday compiling metrics across marketing, sales, and operations.',
+      problem: 'Spending hours every week pulling metrics across platforms into manual reports.',
       automation: 'Automated data pipelines aggregate metrics from APIs into Slack summaries or live dashboards.',
       outcome: 'Instant executive visibility with zero manual reporting overhead.'
+    },
+    {
+      id: 'content-ops',
+      title: 'Content Operations',
+      icon: Sparkles,
+      problem: 'Creating blog posts, social updates, and audit reports takes hours of manual drafting.',
+      automation: 'Structured AI pipelines turn raw transcripts or topics into polished content ready for human review.',
+      outcome: '10x content output without compromising quality or brand voice.'
     },
     {
       id: 'internal-ops',
@@ -80,7 +64,6 @@ export default function Services({ onOpenDemoModal }) {
     >
       <div className="container">
         
-        {/* Section Header */}
         <div style={{ textAlign: 'center', maxWidth: '840px', margin: '0 auto 3.5rem auto' }}>
           <span className="badge-pill" style={{ marginBottom: '0.85rem' }}>
             CUSTOM AUTOMATION BLUEPRINTS
@@ -99,18 +82,17 @@ export default function Services({ onOpenDemoModal }) {
           </h2>
 
           <p style={{ fontSize: '1.05rem', color: '#94A3B8', lineHeight: 1.6, maxWidth: '720px', margin: '0 auto' }}>
-            We don't build generic chatbots. We engineer custom, maintainable automation pipelines 
-            that solve specific operational bottlenecks.
+            We engineer custom, maintainable automation pipelines built to eliminate specific operational bottlenecks.
           </p>
         </div>
 
-        {/* 8 Cards Grid */}
+        {/* 6 Cards Grid */}
         <div 
           style={{
             display: 'grid',
             gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))',
             gap: '1.5rem',
-            maxWidth: '1200px',
+            maxWidth: '1180px',
             margin: '0 auto 3rem auto'
           }}
         >
@@ -155,17 +137,17 @@ export default function Services({ onOpenDemoModal }) {
                   {/* Problem -> Automation -> Outcome structure */}
                   <div style={{ display: 'flex', flexDirection: 'column', gap: '0.85rem', fontSize: '0.86rem' }}>
                     <div style={{ backgroundColor: '#09090B', padding: '0.75rem 0.9rem', borderRadius: '10px', borderLeft: '3px solid #EF4444' }}>
-                      <strong style={{ color: '#F87171', display: 'block', fontSize: '0.72rem', textTransform: 'uppercase', fontFamily: 'var(--font-mono)' }}>Problem</strong>
+                      <strong style={{ color: '#F87171', display: 'block', fontSize: '0.72rem', textTransform: 'uppercase', fontFamily: 'var(--font-mono)' }}>PROBLEM</strong>
                       <span style={{ color: '#CBD5E1' }}>{card.problem}</span>
                     </div>
 
                     <div style={{ backgroundColor: '#09090B', padding: '0.75rem 0.9rem', borderRadius: '10px', borderLeft: '3px solid #3B82F6' }}>
-                      <strong style={{ color: '#60A5FA', display: 'block', fontSize: '0.72rem', textTransform: 'uppercase', fontFamily: 'var(--font-mono)' }}>Automation</strong>
+                      <strong style={{ color: '#60A5FA', display: 'block', fontSize: '0.72rem', textTransform: 'uppercase', fontFamily: 'var(--font-mono)' }}>AUTOMATION</strong>
                       <span style={{ color: '#CBD5E1' }}>{card.automation}</span>
                     </div>
 
                     <div style={{ backgroundColor: '#09090B', padding: '0.75rem 0.9rem', borderRadius: '10px', borderLeft: '3px solid #10B981' }}>
-                      <strong style={{ color: '#34D399', display: 'block', fontSize: '0.72rem', textTransform: 'uppercase', fontFamily: 'var(--font-mono)' }}>Outcome</strong>
+                      <strong style={{ color: '#34D399', display: 'block', fontSize: '0.72rem', textTransform: 'uppercase', fontFamily: 'var(--font-mono)' }}>OUTCOME</strong>
                       <span style={{ color: '#FFFFFF', fontWeight: 600 }}>{card.outcome}</span>
                     </div>
                   </div>
@@ -176,14 +158,13 @@ export default function Services({ onOpenDemoModal }) {
           })}
         </div>
 
-        {/* CTA */}
         <div style={{ textAlign: 'center' }}>
           <button 
             onClick={onOpenDemoModal}
             className="btn-crimson"
             style={{ padding: '0.9rem 2rem', borderRadius: '12px' }}
           >
-            Discuss Your Specific Workflow <ArrowRight size={16} />
+            Discuss Your Workflow <ArrowRight size={16} />
           </button>
         </div>
 

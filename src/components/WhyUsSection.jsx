@@ -1,31 +1,35 @@
 import React from 'react';
-import { ShieldCheck, CheckCircle2, Cpu, Wrench, UserCheck, RefreshCw, ArrowRight } from 'lucide-react';
+import { CheckCircle2, ArrowRight } from 'lucide-react';
 
 export default function WhyUsSection({ onOpenDemoModal }) {
   const differentiators = [
     {
-      title: 'Custom Workflows, Not Templates',
-      desc: 'We don\'t push generic Zapier templates. Every automation pipeline is custom-engineered around your specific business logic and edge cases.'
+      title: 'Custom Workflows, Not Zapier Templates',
+      desc: 'We build tailored n8n and AI pipelines designed around your business rules and edge cases.'
     },
     {
-      title: 'Built on Your Existing Software',
-      desc: 'No forced migrations. We integrate directly with your current CRM, email, accounting, and messaging infrastructure.'
+      title: 'Business-Specific Processes',
+      desc: 'Every automation is aligned with your team\'s operational goals, not generic industry assumptions.'
     },
     {
-      title: 'AI Where It Actually Adds Value',
-      desc: 'We use AI for reasoning, intent extraction, and context retrieval—not for gimmick chatbots that hallucinate false answers.'
+      title: 'Existing Software Integrations',
+      desc: 'No expensive platform migrations. We connect directly to your current CRM, email, and messaging tools.'
     },
     {
-      title: 'Human-In-The-Loop Safety',
-      desc: 'Critical customer messages and financial actions include 1-click human approval triggers in Slack or WhatsApp before dispatch.'
+      title: 'AI Only Where It Provides Real Value',
+      desc: 'We use AI for reasoning, intent detection, and document RAG—never for unnecessary gimmick bots.'
     },
     {
-      title: 'Maintainable & Documented Architecture',
-      desc: 'Full error handling, alert webhooks, and clear documentation ensure your team remains in complete control.'
+      title: 'Maintainable & Documented Systems',
+      desc: 'Clean architecture with robust error handling, automated retry logic, and clear documentation.'
     },
     {
-      title: 'Long-Term Optimization & Support',
-      desc: 'We continuously monitor workflow execution health, API updates, and performance tuning as your business scales.'
+      title: 'Human Approval Where Appropriate',
+      desc: 'Critical customer messages and financial actions include 1-click human verification in Slack.'
+    },
+    {
+      title: 'Long-Term Workflow Optimization',
+      desc: 'We continuously monitor node execution health and refine performance as your business grows.'
     }
   ];
 
@@ -34,7 +38,7 @@ export default function WhyUsSection({ onOpenDemoModal }) {
       id="why-us" 
       style={{
         padding: '5.5rem 0',
-        backgroundColor: '#0C0C0F',
+        backgroundColor: '#09090B',
         borderBottom: '1px solid rgba(255, 255, 255, 0.08)'
       }}
     >
@@ -43,7 +47,7 @@ export default function WhyUsSection({ onOpenDemoModal }) {
         {/* Title */}
         <div style={{ textAlign: 'center', maxWidth: '840px', margin: '0 auto 3.5rem auto' }}>
           <span className="badge-pill" style={{ marginBottom: '0.85rem' }}>
-            ENGINEERING DIFFERENTIATION
+            ENGINEERING POSITIONING
           </span>
 
           <h2 
@@ -59,11 +63,11 @@ export default function WhyUsSection({ onOpenDemoModal }) {
           </h2>
 
           <p style={{ fontSize: '1.05rem', color: '#94A3B8', lineHeight: 1.6, maxWidth: '720px', margin: '0 auto' }}>
-            Why leading B2B teams choose Thrine Media to build reliable, high-impact automation systems.
+            Why growing B2B companies choose Thrine Media for practical, maintainable automation engineering.
           </p>
         </div>
 
-        {/* 6 Grid Cards */}
+        {/* Grid Cards */}
         <div 
           style={{
             display: 'grid',
@@ -88,12 +92,12 @@ export default function WhyUsSection({ onOpenDemoModal }) {
             >
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem' }}>
                 <CheckCircle2 size={20} style={{ color: '#10B981', flexShrink: 0 }} />
-                <h3 style={{ fontSize: '1.1rem', fontWeight: 800, color: '#FFFFFF', margin: 0 }}>
+                <h3 style={{ fontSize: '1.08rem', fontWeight: 800, color: '#FFFFFF', margin: 0 }}>
                   {item.title}
                 </h3>
               </div>
 
-              <p style={{ fontSize: '0.9rem', color: '#94A3B8', lineHeight: 1.6, margin: 0 }}>
+              <p style={{ fontSize: '0.88rem', color: '#94A3B8', lineHeight: 1.6, margin: 0 }}>
                 {item.desc}
               </p>
             </div>

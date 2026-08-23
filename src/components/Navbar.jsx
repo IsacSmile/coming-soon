@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Menu, X, ArrowRight, Bot, ShieldCheck } from 'lucide-react';
+import { Menu, X, ArrowRight, Bot } from 'lucide-react';
 
 export default function Navbar({ onOpenDemoModal }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -7,9 +7,9 @@ export default function Navbar({ onOpenDemoModal }) {
   const navLinks = [
     { label: 'Home', href: '#hero' },
     { label: 'Services', href: '#what-we-automate' },
-    { label: 'Automation Examples', href: '#workflows' },
+    { label: 'Automation Lab', href: '#automation-lab' },
+    { label: 'How It Works', href: '#how-it-works' },
     { label: 'Why Us', href: '#why-us' },
-    { label: 'About', href: '#about' },
     { label: 'FAQ', href: '#faq' }
   ];
 
@@ -70,14 +70,14 @@ export default function Navbar({ onOpenDemoModal }) {
           ))}
         </nav>
 
-        {/* Action Button & Mobile Toggle */}
+        {/* Action Button */}
         <div style={{ display: 'flex', alignItems: 'center', gap: '0.85rem' }}>
           <button
             onClick={onOpenDemoModal}
             className="btn-crimson"
             style={{ padding: '0.65rem 1.25rem', fontSize: '0.85rem', borderRadius: '10px' }}
           >
-            <span>Book Audit</span> <ArrowRight size={14} />
+            <span>Book Free Audit</span> <ArrowRight size={14} />
           </button>
 
           <button

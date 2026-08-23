@@ -1,23 +1,24 @@
 import React, { useState, useEffect } from 'react';
-import { ArrowRight, Zap, CheckCircle2, Bot, Send, Database, Sparkles, MessageSquare, Play, RefreshCw, ShieldCheck } from 'lucide-react';
+import { ArrowRight, Zap, CheckCircle2, UserCheck, Sparkles, Database, Mail, Bell, ShieldCheck } from 'lucide-react';
 
 export default function Hero({ onOpenDemoModal }) {
-  const [activeStep, setActiveStep] = useState(1);
+  const [activeNode, setActiveNode] = useState(1);
 
-  // Auto-cycle through hero workflow visualization steps
+  // Auto-cycle through the 6 hero workflow nodes
   useEffect(() => {
     const interval = setInterval(() => {
-      setActiveStep((prev) => (prev % 5) + 1);
-    }, 2400);
+      setActiveNode((prev) => (prev % 6) + 1);
+    }, 2200);
     return () => clearInterval(interval);
   }, []);
 
-  const workflowNodes = [
-    { id: 1, label: 'Inbound Lead', sub: 'Typeform / Webhook', icon: Send, status: 'Triggered' },
-    { id: 2, label: 'AI Qualification', sub: 'Claude 3.5 Sonnet', icon: Sparkles, status: 'Scored 98/100' },
-    { id: 3, label: 'CRM Sync', sub: 'HubSpot / Salesforce', icon: Database, status: 'Contact Created' },
-    { id: 4, label: 'Personalized Email', sub: 'Resend / Gmail API', icon: MessageSquare, status: 'Sent Instant' },
-    { id: 5, label: 'Sales Alert', sub: 'Slack #leads / WhatsApp', icon: Bot, status: 'Rep Notified' }
+  const heroNodes = [
+    { id: 1, label: 'NEW LEAD', sub: 'Inbound Webhook', icon: UserCheck, status: 'Received' },
+    { id: 2, label: 'AI ANALYSIS', sub: 'Claude 3.5 Sonnet', icon: Sparkles, status: 'Processing' },
+    { id: 3, label: 'LEAD SCORING', sub: 'Intent Engine', icon: Zap, status: 'Scored 98/100' },
+    { id: 4, label: 'CRM', sub: 'HubSpot / Salesforce', icon: Database, status: 'Synced' },
+    { id: 5, label: 'PERSONALIZED EMAIL', sub: 'Resend API', icon: Mail, status: 'Sent Instant' },
+    { id: 6, label: 'SALES NOTIFICATION', sub: 'Slack / WhatsApp', icon: Bell, status: 'Rep Alerted' }
   ];
 
   return (
@@ -33,7 +34,7 @@ export default function Hero({ onOpenDemoModal }) {
       }}
       className="subtle-cyber-grid"
     >
-      {/* Subtle Background Glow Orbs */}
+      {/* Background Ambient Glow */}
       <div 
         style={{
           position: 'absolute',
@@ -50,10 +51,9 @@ export default function Hero({ onOpenDemoModal }) {
 
       <div className="container" style={{ position: 'relative', zIndex: 1 }}>
         
-        {/* Top Hero Text Section */}
+        {/* Top Hero Headline & Copy */}
         <div style={{ textAlign: 'center', maxWidth: '880px', margin: '0 auto 3.5rem auto' }}>
           
-          {/* AI Matrix Status Badge */}
           <div style={{ display: 'inline-block', marginBottom: '1.25rem' }}>
             <span className="badge-pill" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem' }}>
               <span className="pulse-dot" />
@@ -61,7 +61,7 @@ export default function Hero({ onOpenDemoModal }) {
             </span>
           </div>
 
-          {/* Master Prompt Headline */}
+          {/* Exact Prompt Headline */}
           <h1 
             style={{
               fontSize: 'clamp(2.4rem, 4.8vw, 3.8rem)',
@@ -76,21 +76,21 @@ export default function Hero({ onOpenDemoModal }) {
             <span className="gradient-text-crimson">Slows Your Business Down.</span>
           </h1>
 
-          {/* Master Prompt Supporting Copy */}
+          {/* Exact Prompt Supporting Copy */}
           <p 
             style={{
               fontSize: 'clamp(1.05rem, 1.8vw, 1.25rem)',
               color: '#94A3B8',
               lineHeight: 1.6,
-              maxWidth: '760px',
+              maxWidth: '780px',
               margin: '0 auto 2.25rem auto'
             }}
           >
-            We build custom AI and n8n automation systems that eliminate repetitive work, 
-            connect your tools, and help your team focus on what actually matters.
+            We build custom AI + n8n automation systems that eliminate repetitive work, 
+            connect your existing tools, and help your team operate faster.
           </p>
 
-          {/* CTAs */}
+          {/* Exact Prompt CTAs */}
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '1rem', flexWrap: 'wrap', marginBottom: '1.75rem' }}>
             <button 
               onClick={onOpenDemoModal}
@@ -105,11 +105,11 @@ export default function Hero({ onOpenDemoModal }) {
               className="btn-secondary"
               style={{ padding: '0.95rem 1.8rem', fontSize: '1rem', borderRadius: '12px' }}
             >
-              See What We Can Automate
+              See What We Automate
             </a>
           </div>
 
-          {/* Trust Statement */}
+          {/* Exact Prompt Supporting Line */}
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.6rem', fontSize: '0.85rem', color: '#64748B', fontWeight: 600, flexWrap: 'wrap' }}>
             <ShieldCheck size={16} style={{ color: '#10B981' }} />
             <span>AI + n8n automation</span>
@@ -120,87 +120,88 @@ export default function Hero({ onOpenDemoModal }) {
           </div>
         </div>
 
-        {/* HERO WORKFLOW ANIMATION VISUALIZATION */}
+        {/* HERO ANIMATED WORKFLOW VISUALIZATION (6 CONNECTED NODES) */}
         <div 
           style={{
             backgroundColor: '#121216',
             borderRadius: '24px',
             border: '1px solid rgba(255, 255, 255, 0.1)',
-            padding: '2.25rem',
+            padding: '2rem',
             boxShadow: '0 25px 60px rgba(0, 0, 0, 0.7)',
-            maxWidth: '1100px',
+            maxWidth: '1140px',
             margin: '0 auto'
           }}
         >
-          {/* Header Bar */}
-          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '2rem', borderBottom: '1px solid rgba(255, 255, 255, 0.08)', paddingBottom: '1.25rem', flexWrap: 'wrap', gap: '1rem' }}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem' }}>
-              <div style={{ width: '10px', height: '10px', borderRadius: '50%', backgroundColor: '#10B981', boxShadow: '0 0 10px #10B981' }} />
-              <span style={{ fontSize: '0.85rem', fontWeight: 800, fontFamily: 'var(--font-mono)', color: '#F8FAFC' }}>
-                LIVE AUTOMATION PIPELINE • n8n ENGINE
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '1.75rem', borderBottom: '1px solid rgba(255, 255, 255, 0.08)', paddingBottom: '1rem', flexWrap: 'wrap', gap: '0.75rem' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
+              <div style={{ width: '9px', height: '9px', borderRadius: '50%', backgroundColor: '#10B981', boxShadow: '0 0 10px #10B981' }} />
+              <span style={{ fontSize: '0.82rem', fontWeight: 800, fontFamily: 'var(--font-mono)', color: '#F8FAFC' }}>
+                AUTOMATION PIPELINE RUNNING • n8n ENGINE
               </span>
             </div>
 
-            <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', fontSize: '0.78rem', color: '#94A3B8', fontFamily: 'var(--font-mono)' }}>
-              <Zap size={14} style={{ color: '#F87171' }} /> Total Execution Time: 0.42s
-            </div>
+            <span style={{ fontSize: '0.75rem', color: '#94A3B8', fontFamily: 'var(--font-mono)' }}>
+              ⚡ Latency: 0.38s
+            </span>
           </div>
 
-          {/* 5-Node Interactive Workflow Track */}
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: '1rem', position: 'relative' }}>
-            {workflowNodes.map((node) => {
-              const isActive = activeStep === node.id;
+          {/* 6 Connected Nodes Layout */}
+          <div 
+            style={{
+              display: 'grid',
+              gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))',
+              gap: '0.85rem',
+              position: 'relative'
+            }}
+          >
+            {heroNodes.map((node) => {
+              const isActive = activeNode === node.id;
               const NodeIcon = node.icon;
 
               return (
                 <div
                   key={node.id}
-                  onClick={() => setActiveStep(node.id)}
+                  onClick={() => setActiveNode(node.id)}
                   style={{
                     backgroundColor: isActive ? 'rgba(141, 7, 7, 0.15)' : '#09090B',
                     border: isActive ? '2px solid #8D0707' : '1px solid rgba(255, 255, 255, 0.08)',
-                    borderRadius: '16px',
-                    padding: '1.25rem 1rem',
+                    borderRadius: '14px',
+                    padding: '1.1rem 0.85rem',
                     cursor: 'pointer',
-                    transition: 'all 0.3s cubic-bezier(0.16, 1, 0.3, 1)',
-                    boxShadow: isActive ? '0 10px 30px rgba(141, 7, 7, 0.35)' : 'none',
-                    transform: isActive ? 'translateY(-3px)' : 'translateY(0)'
+                    transition: 'all 0.25s ease',
+                    boxShadow: isActive ? '0 8px 25px rgba(141, 7, 7, 0.35)' : 'none',
+                    transform: isActive ? 'translateY(-2px)' : 'translateY(0)'
                   }}
                 >
-                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '0.85rem' }}>
-                    <span style={{ fontSize: '0.68rem', fontWeight: 800, color: isActive ? '#F87171' : '#64748B', fontFamily: 'var(--font-mono)' }}>
+                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '0.65rem' }}>
+                    <span style={{ fontSize: '0.65rem', fontWeight: 800, color: isActive ? '#F87171' : '#64748B', fontFamily: 'var(--font-mono)' }}>
                       0{node.id}
                     </span>
-                    <div style={{ width: '32px', height: '32px', borderRadius: '10px', backgroundColor: isActive ? '#8D0707' : '#18181F', color: '#FFFFFF', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                      <NodeIcon size={16} />
+                    <div style={{ width: '28px', height: '28px', borderRadius: '8px', backgroundColor: isActive ? '#8D0707' : '#18181F', color: '#FFFFFF', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                      <NodeIcon size={14} />
                     </div>
                   </div>
 
-                  <div style={{ fontSize: '0.92rem', fontWeight: 800, color: '#FFFFFF', marginBottom: '0.2rem' }}>
+                  <div style={{ fontSize: '0.82rem', fontWeight: 800, color: '#FFFFFF', marginBottom: '0.15rem' }}>
                     {node.label}
                   </div>
-                  <div style={{ fontSize: '0.75rem', color: '#94A3B8', marginBottom: '0.75rem' }}>
+                  <div style={{ fontSize: '0.7rem', color: '#94A3B8', marginBottom: '0.65rem' }}>
                     {node.sub}
                   </div>
 
-                  <div style={{ display: 'inline-block', fontSize: '0.7rem', fontWeight: 700, fontFamily: 'var(--font-mono)', color: isActive ? '#34D399' : '#64748B', backgroundColor: '#121216', padding: '0.25rem 0.5rem', borderRadius: '6px' }}>
-                    {isActive ? `● ${node.status}` : 'Idle'}
+                  <div style={{ display: 'inline-block', fontSize: '0.68rem', fontWeight: 700, fontFamily: 'var(--font-mono)', color: isActive ? '#34D399' : '#64748B', backgroundColor: '#121216', padding: '0.2rem 0.45rem', borderRadius: '4px' }}>
+                    {isActive ? `● ${node.status}` : 'Active'}
                   </div>
                 </div>
               );
             })}
           </div>
 
-          {/* Workflow Sequence Summary Footer */}
-          <div style={{ marginTop: '1.75rem', backgroundColor: '#09090B', borderRadius: '12px', padding: '1rem 1.25rem', border: '1px solid rgba(255, 255, 255, 0.08)', display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '0.75rem' }}>
-            <div style={{ fontSize: '0.82rem', color: '#94A3B8', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-              <CheckCircle2 size={16} style={{ color: '#10B981' }} />
-              <span>Active Workflow: <strong>Inbound Webhook ➔ AI Qualification ➔ CRM Sync ➔ Resend ➔ Slack</strong></span>
+          <div style={{ marginTop: '1.5rem', backgroundColor: '#09090B', borderRadius: '10px', padding: '0.85rem 1.1rem', border: '1px solid rgba(255, 255, 255, 0.08)', display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '0.5rem', fontSize: '0.8rem' }}>
+            <div style={{ color: '#94A3B8', display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
+              <CheckCircle2 size={15} style={{ color: '#10B981' }} />
+              <span>Full Flow: <strong>NEW LEAD ➔ AI ANALYSIS ➔ LEAD SCORING ➔ CRM ➔ PERSONALIZED EMAIL ➔ SALES NOTIFICATION</strong></span>
             </div>
-
-            <span style={{ fontSize: '0.75rem', color: '#F87171', fontFamily: 'var(--font-mono)', fontWeight: 700 }}>
-              Zero Manual Effort
-            </span>
           </div>
 
         </div>

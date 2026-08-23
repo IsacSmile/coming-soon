@@ -1,45 +1,45 @@
 import React, { useState } from 'react';
-import { ChevronDown, HelpCircle, ArrowRight } from 'lucide-react';
+import { ChevronDown, ArrowRight } from 'lucide-react';
 
 export default function FaqSection({ onOpenDemoModal }) {
   const [openIndex, setOpenIndex] = useState(0);
 
   const faqs = [
     {
-      q: 'What types of businesses do you work with?',
-      a: 'We work primarily with high-growth B2B companies, agencies, field service contractors, roofing firms, and SaaS operations where teams deal with repetitive lead qualification, customer support backlogs, or manual data entry.'
+      q: 'What can Thrine Media automate?',
+      a: 'We automate lead capture & intent scoring, CRM record updates, customer support ticket drafting, invoice PDF data extraction, automated email/WhatsApp follow-ups, internal team approvals, and multi-platform executive reporting.'
     },
     {
-      q: 'What can you automate?',
-      a: 'We automate lead capture & intent qualification, CRM data syncing, customer support ticketing, document data extraction (PDF/OCR), automated follow-up messaging (WhatsApp/Email/SMS), internal approval routing, and custom executive reporting dashboards.'
+      q: 'Can you integrate with our existing software?',
+      a: 'Yes. We build custom API connectors and webhooks for HubSpot, Salesforce, Google Workspace, Slack, QuickBooks, WhatsApp, Airtable, Notion, Zendesk, and any tool that provides a standard REST API or Webhook.'
+    },
+    {
+      q: 'Do we need to already use n8n?',
+      a: 'No. We host, configure, and manage n8n for you on secure infrastructure. If you already have an existing n8n instance, we can build directly inside your environment.'
     },
     {
       q: 'How long does an automation project take?',
-      a: 'A typical initial automation workflow deployment takes 1 to 3 weeks from discovery audit to live deployment. Complex multi-department systems are deployed iteratively so you see immediate value.'
-    },
-    {
-      q: 'Do I need technical knowledge?',
-      a: 'No. We handle 100% of the workflow architecture, API keys, n8n setup, and AI prompt engineering. We provide clean, simple dashboards or Slack interfaces so your team can focus on their daily work.'
-    },
-    {
-      q: 'Can you integrate with my existing software?',
-      a: 'Yes. We build custom API connectors and webhooks to integrate with HubSpot, Salesforce, Google Workspace, Slack, QuickBooks, WhatsApp, Airtable, Notion, Zendesk, and any tool that exposes a standard REST API or Webhook.'
-    },
-    {
-      q: 'Do you provide ongoing support?',
-      a: 'Yes. We offer ongoing maintenance and optimization packages to monitor execution health, handle API updates, fix edge cases, and add new features as your business scales.'
-    },
-    {
-      q: 'Can you maintain existing n8n workflows?',
-      a: 'Absolutely. If you already have existing n8n workflows that are breaking, inefficient, or unmaintained, we can audit, refactor, and stabilize them.'
+      a: 'A typical initial automation workflow deployment takes 1 to 3 weeks from audit to live deployment. Complex multi-department systems are deployed iteratively.'
     },
     {
       q: 'How much does automation cost?',
-      a: 'Our engagements start with a clear, fixed-scope proposal after a free 30-minute automation audit. We price based on the complexity of the workflow and the estimated business value created.'
+      a: 'Our engagements start with a clear, fixed-scope proposal after a free 30-minute automation audit. Pricing is based on workflow complexity and estimated business value.'
     },
     {
-      q: 'How do you handle business data and security?',
-      a: 'We prioritize data security. All API connections use encrypted secrets management, workflows are hosted on secure infrastructure, and we enforce strict data privacy standards with zero unauthorized third-party data sharing.'
+      q: 'Do you provide ongoing support?',
+      a: 'Yes. We offer ongoing maintenance packages to monitor execution health, handle third-party API changes, fix edge cases, and refine workflows over time.'
+    },
+    {
+      q: 'Can you maintain an existing n8n workflow?',
+      a: 'Yes. If you already have broken or unmaintained n8n workflows, we can audit, optimize, and stabilize them.'
+    },
+    {
+      q: 'Do you work with small businesses?',
+      a: 'Yes, as long as your business experiences repetitive operational bottlenecks that consume significant employee hours each week.'
+    },
+    {
+      q: 'How do you handle business data?',
+      a: 'Data privacy is paramount. API keys and secrets are encrypted, workflows run on isolated servers, and zero business data is sold or stored unauthorized.'
     }
   ];
 
@@ -52,7 +52,7 @@ export default function FaqSection({ onOpenDemoModal }) {
       id="faq" 
       style={{
         padding: '5.5rem 0',
-        backgroundColor: '#0C0C0F',
+        backgroundColor: '#09090B',
         borderBottom: '1px solid rgba(255, 255, 255, 0.08)'
       }}
     >
@@ -77,12 +77,12 @@ export default function FaqSection({ onOpenDemoModal }) {
           </h2>
 
           <p style={{ fontSize: '1.05rem', color: '#94A3B8', lineHeight: 1.6, maxWidth: '720px', margin: '0 auto' }}>
-            Everything you need to know about partnering with Thrine Media to automate your business processes.
+            Everything you need to know about building custom AI & n8n automations with Thrine Media.
           </p>
         </div>
 
-        {/* FAQ Accordion List */}
-        <div style={{ maxWidth: '900px', margin: '0 auto 3rem auto', display: 'flex', flexDirection: 'column', gap: '0.85rem' }}>
+        {/* 9 FAQ Accordion Cards */}
+        <div style={{ maxWidth: '880px', margin: '0 auto 3rem auto', display: 'flex', flexDirection: 'column', gap: '0.85rem' }}>
           {faqs.map((faq, idx) => {
             const isOpen = openIndex === idx;
             return (
@@ -141,7 +141,7 @@ export default function FaqSection({ onOpenDemoModal }) {
         {/* CTA */}
         <div style={{ textAlign: 'center' }}>
           <button onClick={onOpenDemoModal} className="btn-crimson" style={{ padding: '0.9rem 2rem', borderRadius: '12px' }}>
-            Have a Different Question? Book a Call <ArrowRight size={16} />
+            Book a Free Automation Audit <ArrowRight size={16} />
           </button>
         </div>
 

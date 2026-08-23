@@ -1,47 +1,47 @@
 import React from 'react';
-import { AlertCircle, FileSpreadsheet, Clock, ArrowRightLeft, Mail, FileText, MessageSquare, Users } from 'lucide-react';
+import { Search, FileSpreadsheet, ArrowRightLeft, MessageSquare, FileText, Mail, Clock, AlertCircle } from 'lucide-react';
 
 export default function ProblemSection() {
   const painPoints = [
     {
       title: 'Manual Data Entry',
       icon: FileSpreadsheet,
-      desc: 'Hours spent typing customer details, quotes, and order specs from forms into spreadsheets or CRMs.'
+      desc: 'Employees typing customer details, quotes, and order specs from forms into spreadsheets or CRMs manually.'
+    },
+    {
+      title: 'Manual Lead Research',
+      icon: Search,
+      desc: 'Your team spends valuable time researching companies and deciding which leads are worth pursuing.'
     },
     {
       title: 'Repetitive Lead Qualification',
-      icon: Users,
-      desc: 'Sales reps spending time manually researching company backgrounds instead of calling high-intent leads.'
+      icon: AlertCircle,
+      desc: 'Sales reps reviewing every single inbound submission instead of focusing on high-intent buyers.'
     },
     {
-      title: 'Copy-Pasting Between Platforms',
+      title: 'Copying Information Between Platforms',
       icon: ArrowRightLeft,
-      desc: 'Siloed data locked in separate software applications requiring manual copying and updating.'
+      desc: 'Data trapped in disconnected software systems requiring manual copying and updating across tools.'
     },
     {
-      title: 'Manual Support & FAQs',
+      title: 'Customer Support Tasks',
       icon: MessageSquare,
-      desc: 'Support teams repeatedly answering the exact same routine questions instead of resolving complex cases.'
+      desc: 'Support agents repeatedly answering routine setup questions instead of resolving complex cases.'
     },
     {
-      title: 'Repetitive Reporting',
+      title: 'Manual Reporting',
       icon: FileText,
-      desc: 'Spending hours every week pulling numbers across platforms into weekly executive reports.'
+      desc: 'Spending hours every week pulling metrics across platforms into manual executive reports.'
     },
     {
       title: 'Delayed Follow-up Emails',
       icon: Mail,
-      desc: 'Hot inbound leads waiting hours or days for initial responses because team members are overwhelmed.'
+      desc: 'Prospects waiting hours or days for responses because team members are buried in admin tasks.'
     },
     {
       title: 'Spreadsheet Maintenance',
       icon: Clock,
-      desc: 'Fragile Google Sheets and Excel files prone to human error, broken formulas, and missing entries.'
-    },
-    {
-      title: 'Disconnected Software Tools',
-      icon: AlertCircle,
-      desc: 'Paying for enterprise tools that do not talk to each other, creating bottlenecks across departments.'
+      desc: 'Fragile Google Sheets and Excel workbooks prone to broken formulas, missing entries, and human error.'
     }
   ];
 
@@ -56,10 +56,9 @@ export default function ProblemSection() {
     >
       <div className="container">
         
-        {/* Section Header */}
         <div style={{ textAlign: 'center', maxWidth: '820px', margin: '0 auto 3.5rem auto' }}>
           <span className="badge-pill" style={{ marginBottom: '0.85rem' }}>
-            THE OPERATIONAL BOTTLENECK
+            OPERATIONAL BOTTLENECKS
           </span>
 
           <h2 
@@ -76,12 +75,11 @@ export default function ProblemSection() {
           </h2>
 
           <p style={{ fontSize: '1.05rem', color: '#94A3B8', lineHeight: 1.6, maxWidth: '720px', margin: '0 auto' }}>
-            When skilled team members spend half their day manually moving data between systems, growth stalls. 
-            Here are the most common time-drains we automate.
+            When skilled employees spend hours manually moving data between systems, growth stalls. 
+            Here are the most common repetitive tasks we automate.
           </p>
         </div>
 
-        {/* 8 Pain Point Cards Grid */}
         <div 
           style={{
             display: 'grid',

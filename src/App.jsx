@@ -11,6 +11,7 @@ import MeetTeamSection from './components/MeetTeamSection';
 import SecurityDataSection from './components/SecurityDataSection';
 import ToolShowcase from './components/ToolShowcase';
 import Process from './components/Process';
+import AuditOfferSection from './components/AuditOfferSection';
 import RoiCalculatorSection from './components/RoiCalculatorSection';
 import FaqSection from './components/FaqSection';
 import AuditCtaSection from './components/AuditCtaSection';
@@ -26,7 +27,7 @@ export default function App() {
   return (
     <div className="thrine-media-app" style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column', position: 'relative', backgroundColor: '#09090B', overflowX: 'hidden' }}>
       
-      {/* Structured Data Schema for B2B Automation Studio */}
+      {/* Structured Data Schema */}
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -45,7 +46,7 @@ export default function App() {
       {/* Header Navigation */}
       <Navbar onOpenDemoModal={openDemoModal} />
 
-      {/* High-Trust Conversion Journey */}
+      {/* Main Experience Flow */}
       <main style={{ flex: 1 }}>
         {/* 1. Hero */}
         <Hero onOpenDemoModal={openDemoModal} />
@@ -65,7 +66,7 @@ export default function App() {
         {/* 6. Automation Lab */}
         <AutomationLab onOpenDemoModal={openDemoModal} />
 
-        {/* 7. Why Should I Trust You? */}
+        {/* 7. Why Work With Us */}
         <WhyUsSection onOpenDemoModal={openDemoModal} />
 
         {/* 8. Meet Thrine Media */}
@@ -77,20 +78,23 @@ export default function App() {
         {/* 10. Technology */}
         <ToolShowcase />
 
-        {/* 11. What Happens After You Contact Us? */}
+        {/* 11. Project Process (DISCOVER ➔ DESIGN ➔ BUILD ➔ DEPLOY ➔ OPTIMIZE) */}
         <Process />
 
-        {/* 12. Is Automation Worth It? (ROI Calculator) */}
+        {/* 12. Not Sure What to Automate? (Audit Offer) */}
+        <AuditOfferSection onOpenDemoModal={openDemoModal} />
+
+        {/* 13. Is Automation Worth It? (ROI Calculator) */}
         <RoiCalculatorSection onOpenDemoModal={openDemoModal} />
 
-        {/* 13. FAQ */}
+        {/* 14. FAQ */}
         <FaqSection onOpenDemoModal={openDemoModal} />
 
-        {/* 14. Final Low-Risk CTA */}
+        {/* 15. Final CTA */}
         <AuditCtaSection onOpenDemoModal={openDemoModal} />
       </main>
 
-      {/* 15. Footer */}
+      {/* 16. Footer */}
       <Footer onOpenDemoModal={openDemoModal} />
 
       {/* Audit Booking Modal */}

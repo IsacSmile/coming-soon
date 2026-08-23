@@ -1,37 +1,42 @@
 import React from 'react';
-import { MessageSquare, MapPin, Compass, Wrench, RefreshCw } from 'lucide-react';
+import { Search, Compass, Wrench, Rocket, TrendingUp } from 'lucide-react';
 
 export default function Process() {
   const steps = [
     {
       num: '01',
-      title: 'Tell Us About the Process',
-      desc: 'You show us one repetitive workflow or operational bottleneck in your business.',
-      icon: MessageSquare
+      title: 'DISCOVER',
+      sub: 'Process Audit',
+      desc: 'You show us one repetitive workflow or business problem. We analyze inputs, data sources, and bottlenecks.',
+      icon: Search
     },
     {
       num: '02',
-      title: 'We Map the Opportunity',
-      desc: 'We analyze where n8n nodes or AI models can realistically eliminate manual friction.',
-      icon: MapPin
-    },
-    {
-      num: '03',
-      title: 'We Recommend a Solution',
-      desc: 'You receive a clear proposal explaining what can be automated, how, and estimated ROI.',
+      title: 'DESIGN',
+      sub: 'Architecture Blueprint',
+      desc: 'We map the end-to-end workflow architecture and determine where n8n nodes or AI models add value.',
       icon: Compass
     },
     {
-      num: '04',
-      title: 'We Build',
-      desc: 'If you move forward, we design, rigorously test, and deploy the workflow system.',
+      num: '03',
+      title: 'BUILD',
+      sub: 'Workflow Engineering',
+      desc: 'We connect your existing tools, build custom API connectors, and program error handling logic.',
       icon: Wrench
     },
     {
+      num: '04',
+      title: 'DEPLOY',
+      sub: 'Testing & Launch',
+      desc: 'We rigorously test edge cases, deploy the workflow live, and document the entire system for your team.',
+      icon: Rocket
+    },
+    {
       num: '05',
-      title: 'We Improve',
-      desc: 'After launch, the workflow is monitored and continuously optimized as your business grows.',
-      icon: RefreshCw
+      title: 'OPTIMIZE',
+      sub: 'Continuous Health Check',
+      desc: 'After launch, we monitor execution health, handle API updates, and optimize performance over time.',
+      icon: TrendingUp
     }
   ];
 
@@ -49,7 +54,7 @@ export default function Process() {
         {/* Title */}
         <div style={{ textAlign: 'center', maxWidth: '820px', margin: '0 auto 3.5rem auto' }}>
           <span className="badge-pill" style={{ marginBottom: '0.85rem' }}>
-            TRANSPARENT CLIENT JOURNEY
+            PROJECT STAGES
           </span>
 
           <h2 
@@ -65,7 +70,7 @@ export default function Process() {
           </h2>
 
           <p style={{ fontSize: '1.05rem', color: '#94A3B8', lineHeight: 1.6, maxWidth: '720px', margin: '0 auto' }}>
-            Zero high-pressure sales calls. Here is our straightforward 5-step engagement process.
+            DISCOVER ➔ DESIGN ➔ BUILD ➔ DEPLOY ➔ OPTIMIZE
           </p>
         </div>
 
@@ -88,25 +93,34 @@ export default function Process() {
                 style={{
                   padding: '1.5rem',
                   borderRadius: '18px',
-                  backgroundColor: 'rgba(18, 18, 22, 0.85)'
+                  backgroundColor: 'rgba(18, 18, 22, 0.85)',
+                  display: 'flex',
+                  flexDirection: 'column',
+                  justifyContent: 'space-between'
                 }}
               >
-                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '1.15rem' }}>
-                  <span style={{ fontSize: '1.5rem', fontWeight: 900, color: '#F87171', fontFamily: 'var(--font-mono)' }}>
-                    {step.num}
-                  </span>
-                  <div style={{ width: '34px', height: '34px', borderRadius: '10px', backgroundColor: 'rgba(141, 7, 7, 0.15)', color: '#F87171', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                    <StepIcon size={16} />
+                <div>
+                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '1.15rem' }}>
+                    <span style={{ fontSize: '1.5rem', fontWeight: 900, color: '#F87171', fontFamily: 'var(--font-mono)' }}>
+                      {step.num}
+                    </span>
+                    <div style={{ width: '34px', height: '34px', borderRadius: '10px', backgroundColor: 'rgba(141, 7, 7, 0.15)', color: '#F87171', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                      <StepIcon size={16} />
+                    </div>
                   </div>
+
+                  <h3 style={{ fontSize: '1.1rem', fontWeight: 900, color: '#FFFFFF', marginBottom: '0.2rem', letterSpacing: '0.02em' }}>
+                    {step.title}
+                  </h3>
+                  <div style={{ fontSize: '0.72rem', color: '#F87171', fontFamily: 'var(--font-mono)', fontWeight: 700, marginBottom: '0.75rem' }}>
+                    {step.sub}
+                  </div>
+
+                  <p style={{ fontSize: '0.86rem', color: '#94A3B8', lineHeight: 1.55, margin: 0 }}>
+                    {step.desc}
+                  </p>
                 </div>
 
-                <h3 style={{ fontSize: '1.08rem', fontWeight: 800, color: '#FFFFFF', marginBottom: '0.45rem' }}>
-                  {step.title}
-                </h3>
-
-                <p style={{ fontSize: '0.86rem', color: '#94A3B8', lineHeight: 1.55, margin: 0 }}>
-                  {step.desc}
-                </p>
               </div>
             );
           })}

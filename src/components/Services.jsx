@@ -1,227 +1,174 @@
-import React, { useState } from 'react';
-import { 
-  Bot, Workflow, Zap, MessageSquare, Database, Brain, ArrowRight, 
-  CheckCircle2, Sparkles, X, Shield, Cpu, Layers 
-} from 'lucide-react';
+import React from 'react';
+import { Zap, Users, Database, Mail, MessageSquare, Sparkles, FileSearch, BarChart3, Workflow, ArrowRight } from 'lucide-react';
 
 export default function Services({ onOpenDemoModal }) {
-  const [selectedService, setSelectedService] = useState(null);
-
-  const services = [
+  const serviceCards = [
     {
-      id: 'ai-agents',
-      icon: Bot,
-      title: 'Custom AI Agents',
-      shortDesc: 'Build intelligent autonomous assistants trained on your proprietary enterprise data & standard procedures.',
-      badge: 'Popular',
-      color: '#4F46E5',
-      bgColor: '#EEF2FF',
-      features: [
-        'Trained on internal documents, Notion, & PDFs',
-        'Multi-step reasoning & decision making capability',
-        'Custom guardrails & hallucination prevention',
-        'Integrates into Slack, Teams, or custom UI'
-      ],
-      impact: 'Reduces employee search time by 85%'
+      id: 'lead-qual',
+      title: 'Lead Generation & Qualification',
+      icon: Users,
+      problem: 'Sales reps spend 15+ minutes per lead manually checking company background & fit.',
+      automation: 'Automated n8n workflow captures form entries, enriches company data via APIs, scores intent using AI, and routes qualified leads.',
+      outcome: 'Speed-to-lead drops under 60 seconds; reps talk only to sales-ready prospects.'
     },
     {
-      id: 'workflow-automation',
-      icon: Workflow,
-      title: 'Workflow Automation',
-      shortDesc: 'Automate complex end-to-end multi-app business processes without human intervention.',
-      badge: 'High Impact',
-      color: '#059669',
-      bgColor: '#ECFDF5',
-      features: [
-        'Cross-platform trigger & action engineering',
-        'Error handling & automatic fallback retry logic',
-        'Real-time data transformation & enrichment',
-        'Instant webhook & API synchronization'
-      ],
-      impact: 'Saves 40+ hours per employee monthly'
-    },
-    {
-      id: 'sales-automation',
-      icon: Zap,
-      title: 'CRM & Sales Automation',
-      shortDesc: 'Instant lead capture, intelligent AI qualification, enrichment, and automated follow-ups.',
-      badge: 'Revenue Driver',
-      color: '#D97706',
-      bgColor: '#FEF3C7',
-      features: [
-        'Sub-60s inbound lead qualification & booking',
-        'CRM auto-enrichment (HubSpot / Salesforce)',
-        'Personalized AI email outreach sequences',
-        'No-show recovery & automated meeting prep'
-      ],
-      impact: '+35% Lead-to-Meeting Conversion'
-    },
-    {
-      id: 'support-automation',
-      icon: MessageSquare,
-      title: 'Customer Support Automation',
-      shortDesc: 'Deploy 24/7 intelligent AI support agents that resolve complex inquiries automatically.',
-      badge: '24/7 Support',
-      color: '#2563EB',
-      bgColor: '#EFF6FF',
-      features: [
-        'Omnichannel resolution (Web, Email, Chat, WhatsApp)',
-        'Live ticketing system sync & human handover',
-        'Sentiment analysis & escalation protocols',
-        'Continuous self-learning from closed tickets'
-      ],
-      impact: '80% First Contact Resolution'
-    },
-    {
-      id: 'internal-tools',
+      id: 'crm-sync',
+      title: 'CRM Automation',
       icon: Database,
-      title: 'Internal Business Tools',
-      shortDesc: 'Bespoke operational dashboards, web apps, and management platforms tailored to your business.',
-      badge: 'Custom Built',
-      color: '#7C3AED',
-      bgColor: '#F5F3FF',
-      features: [
-        'Custom admin portals & internal web apps',
-        'Real-time data visualization & analytics',
-        'Role-based access control (RBAC) & security',
-        'Automated pdf & invoice generator tools'
-      ],
-      impact: 'Streamlines operational visibility'
+      problem: 'Lead data gets lost or miscategorized across salespeople and disconnected tools.',
+      automation: 'Bi-directional sync between forms, WhatsApp, email, and CRMs (HubSpot, Salesforce, AccuLynx, Jobber).',
+      outcome: '100% data consistency without manual record updating.'
     },
     {
-      id: 'ai-consulting',
-      icon: Brain,
-      title: 'AI Consulting & Strategy',
-      shortDesc: 'Strategic AI roadmapping, technology evaluation, security auditing, and continuous team training.',
-      badge: 'Enterprise',
-      color: '#0891B2',
-      bgColor: '#CFFAFE',
-      features: [
-        'Comprehensive operational AI vulnerability audit',
-        'Custom architecture & tech stack design',
-        'Security compliance (SOC2 / GDPR guidance)',
-        'Ongoing performance tuning & team training'
-      ],
-      impact: 'Guarantees highest ROI deployment'
+      id: 'email-auto',
+      title: 'Email Automation',
+      icon: Mail,
+      problem: 'Prospects wait hours for emails or get generic cold templates.',
+      automation: 'AI reads lead specifics and drafts contextually tailored follow-ups dispatched automatically or via 1-click human approval.',
+      outcome: 'Dramatically higher reply rates and instant customer response.'
+    },
+    {
+      id: 'cust-support',
+      title: 'Customer Support AI',
+      icon: MessageSquare,
+      problem: 'Support teams handle repetitive FAQ inquiries around the clock.',
+      automation: 'AI agent grounded in your company knowledge base responds instantly on web, email, or WhatsApp, escalating complex cases.',
+      outcome: '24/7 instant response with zero staff burn-out.'
+    },
+    {
+      id: 'ai-content',
+      title: 'AI Content Workflows',
+      icon: Sparkles,
+      problem: 'Creating blog posts, social updates, and audit reports takes hours of manual drafting.',
+      automation: 'Structured AI pipelines turn raw transcripts or topics into polished, brand-aligned content ready for human review.',
+      outcome: '10x content output without compromising quality or voice.'
+    },
+    {
+      id: 'data-extract',
+      title: 'Data Extraction & Scraping',
+      icon: FileSearch,
+      problem: 'Manually copying pricing lists, PDF invoices, or competitor data into sheets.',
+      automation: 'Autonomous scraper and OCR parser extract structured JSON directly into your database.',
+      outcome: 'Zero manual data entry errors and real-time market data.'
+    },
+    {
+      id: 'reporting',
+      title: 'Reporting & Dashboards',
+      icon: BarChart3,
+      problem: 'Spending hours every Monday compiling metrics across marketing, sales, and operations.',
+      automation: 'Automated data pipelines aggregate metrics from APIs into Slack summaries or live dashboards.',
+      outcome: 'Instant executive visibility with zero manual reporting overhead.'
+    },
+    {
+      id: 'internal-ops',
+      title: 'Internal Business Processes',
+      icon: Workflow,
+      problem: 'Employee onboarding, contract approvals, and task assignments delayed in email threads.',
+      automation: 'Multi-step n8n approval flows triggering automated document generation and Slack assignments.',
+      outcome: 'Faster project execution and zero missed internal handoffs.'
     }
   ];
 
   return (
-    <section id="services" style={{ padding: '6rem 0', backgroundColor: '#F8FAFC' }}>
+    <section 
+      id="what-we-automate" 
+      style={{
+        padding: '5.5rem 0',
+        backgroundColor: '#0C0C0F',
+        borderBottom: '1px solid rgba(255, 255, 255, 0.08)'
+      }}
+    >
       <div className="container">
         
         {/* Section Header */}
-        <div style={{ textAlign: 'center', maxWidth: '720px', margin: '0 auto 4rem auto' }}>
-          <span className="badge-pill" style={{ marginBottom: '1rem' }}>
-            <Cpu size={15} /> Core Capabilities
+        <div style={{ textAlign: 'center', maxWidth: '840px', margin: '0 auto 3.5rem auto' }}>
+          <span className="badge-pill" style={{ marginBottom: '0.85rem' }}>
+            CUSTOM AUTOMATION BLUEPRINTS
           </span>
-          <h2 style={{ fontSize: 'clamp(2rem, 3.5vw, 2.75rem)', fontWeight: 800, marginBottom: '1.25rem' }}>
-            Custom AI Automation Built For Scale
+
+          <h2 
+            style={{
+              fontSize: 'clamp(1.8rem, 3.2vw, 2.5rem)',
+              fontWeight: 800,
+              color: '#FFFFFF',
+              marginBottom: '0.85rem',
+              letterSpacing: '-0.03em'
+            }}
+          >
+            What Can We <span className="gradient-text-crimson">Automate?</span>
           </h2>
-          <p style={{ fontSize: '1.1rem', color: '#64748B', lineHeight: 1.6 }}>
-            From single-purpose AI agents to complete enterprise operating systems, 
-            we engineer robust solutions tailored to your unique workflows.
+
+          <p style={{ fontSize: '1.05rem', color: '#94A3B8', lineHeight: 1.6, maxWidth: '720px', margin: '0 auto' }}>
+            We don't build generic chatbots. We engineer custom, maintainable automation pipelines 
+            that solve specific operational bottlenecks.
           </p>
         </div>
 
-        {/* 6 Grid Cards */}
-        <div style={{
-          display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fit, minmax(350px, 1fr))',
-          gap: '2rem'
-        }}>
-          {services.map((service) => {
-            const Icon = service.icon;
+        {/* 8 Cards Grid */}
+        <div 
+          style={{
+            display: 'grid',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))',
+            gap: '1.5rem',
+            maxWidth: '1200px',
+            margin: '0 auto 3rem auto'
+          }}
+        >
+          {serviceCards.map((card) => {
+            const CardIcon = card.icon;
             return (
               <div 
-                key={service.id}
-                className="card-hover"
+                key={card.id}
+                className="glass-card"
                 style={{
-                  backgroundColor: '#FFFFFF',
-                  borderRadius: '20px',
-                  padding: '2.25rem',
-                  border: '1px solid #E2E8F0',
-                  boxShadow: 'var(--shadow-sm)',
+                  padding: '1.75rem',
+                  borderRadius: '18px',
+                  backgroundColor: 'rgba(18, 18, 22, 0.85)',
                   display: 'flex',
                   flexDirection: 'column',
-                  justify: 'space-between',
-                  position: 'relative'
+                  justifyContent: 'space-between'
                 }}
               >
                 <div>
-                  {/* Top Bar with Icon & Badge */}
-                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '1.5rem' }}>
-                    <div style={{
-                      width: '52px',
-                      height: '52px',
-                      borderRadius: '14px',
-                      backgroundColor: service.bgColor,
-                      color: service.color,
-                      display: 'flex',
-                      alignItems: 'center',
-                      justifyContent: 'center'
-                    }}>
-                      <Icon size={26} />
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginBottom: '1.25rem' }}>
+                    <div 
+                      style={{
+                        width: '42px',
+                        height: '42px',
+                        borderRadius: '12px',
+                        backgroundColor: 'rgba(141, 7, 7, 0.15)',
+                        color: '#F87171',
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        flexShrink: 0
+                      }}
+                    >
+                      <CardIcon size={22} />
                     </div>
-                    <span style={{
-                      fontSize: '0.75rem',
-                      fontWeight: 700,
-                      padding: '0.3rem 0.75rem',
-                      borderRadius: '999px',
-                      backgroundColor: '#F1F5F9',
-                      color: '#475569'
-                    }}>
-                      {service.badge}
-                    </span>
+
+                    <h3 style={{ fontSize: '1.1rem', fontWeight: 800, color: '#FFFFFF', margin: 0, lineHeight: 1.25 }}>
+                      {card.title}
+                    </h3>
                   </div>
 
-                  <h3 style={{ fontSize: '1.35rem', fontWeight: 700, marginBottom: '0.75rem', color: '#0F172A' }}>
-                    {service.title}
-                  </h3>
+                  {/* Problem -> Automation -> Outcome structure */}
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: '0.85rem', fontSize: '0.86rem' }}>
+                    <div style={{ backgroundColor: '#09090B', padding: '0.75rem 0.9rem', borderRadius: '10px', borderLeft: '3px solid #EF4444' }}>
+                      <strong style={{ color: '#F87171', display: 'block', fontSize: '0.72rem', textTransform: 'uppercase', fontFamily: 'var(--font-mono)' }}>Problem</strong>
+                      <span style={{ color: '#CBD5E1' }}>{card.problem}</span>
+                    </div>
 
-                  <p style={{ fontSize: '0.95rem', color: '#64748B', lineHeight: 1.6, marginBottom: '1.5rem' }}>
-                    {service.shortDesc}
-                  </p>
+                    <div style={{ backgroundColor: '#09090B', padding: '0.75rem 0.9rem', borderRadius: '10px', borderLeft: '3px solid #3B82F6' }}>
+                      <strong style={{ color: '#60A5FA', display: 'block', fontSize: '0.72rem', textTransform: 'uppercase', fontFamily: 'var(--font-mono)' }}>Automation</strong>
+                      <span style={{ color: '#CBD5E1' }}>{card.automation}</span>
+                    </div>
 
-                  {/* Bullet Highlights */}
-                  <div style={{ display: 'flex', flexDirection: 'column', gap: '0.6rem', marginBottom: '1.75rem' }}>
-                    {service.features.map((feat, fIdx) => (
-                      <div key={fIdx} style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', fontSize: '0.88rem', color: '#334155' }}>
-                        <CheckCircle2 size={16} style={{ color: '#10B981', flexShrink: 0 }} />
-                        <span>{feat}</span>
-                      </div>
-                    ))}
+                    <div style={{ backgroundColor: '#09090B', padding: '0.75rem 0.9rem', borderRadius: '10px', borderLeft: '3px solid #10B981' }}>
+                      <strong style={{ color: '#34D399', display: 'block', fontSize: '0.72rem', textTransform: 'uppercase', fontFamily: 'var(--font-mono)' }}>Outcome</strong>
+                      <span style={{ color: '#FFFFFF', fontWeight: 600 }}>{card.outcome}</span>
+                    </div>
                   </div>
-                </div>
-
-                {/* Bottom Footer Action */}
-                <div style={{
-                  paddingTop: '1.25rem',
-                  borderTop: '1px solid #F1F5F9',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'space-between'
-                }}>
-                  <span style={{ fontSize: '0.82rem', fontWeight: 700, color: service.color }}>
-                    ⚡ {service.impact}
-                  </span>
-
-                  <button 
-                    onClick={() => setSelectedService(service)}
-                    style={{
-                      background: 'none',
-                      border: 'none',
-                      color: '#4F46E5',
-                      fontWeight: 600,
-                      fontSize: '0.9rem',
-                      display: 'flex',
-                      alignItems: 'center',
-                      gap: '0.3rem',
-                      cursor: 'pointer'
-                    }}
-                  >
-                    Details <ArrowRight size={15} />
-                  </button>
                 </div>
 
               </div>
@@ -229,112 +176,18 @@ export default function Services({ onOpenDemoModal }) {
           })}
         </div>
 
-      </div>
-
-      {/* Service Details Modal */}
-      {selectedService && (
-        <div className="modal-overlay" onClick={() => setSelectedService(null)}>
-          <div 
-            className="animate-slide-up"
-            onClick={(e) => e.stopPropagation()}
-            style={{
-              backgroundColor: '#FFFFFF',
-              borderRadius: '24px',
-              maxWidth: '600px',
-              width: '100%',
-              padding: '2.5rem',
-              boxShadow: '0 25px 50px -12px rgba(15, 23, 42, 0.25)',
-              position: 'relative'
-            }}
+        {/* CTA */}
+        <div style={{ textAlign: 'center' }}>
+          <button 
+            onClick={onOpenDemoModal}
+            className="btn-crimson"
+            style={{ padding: '0.9rem 2rem', borderRadius: '12px' }}
           >
-            <button 
-              onClick={() => setSelectedService(null)}
-              style={{
-                position: 'absolute',
-                top: '1.5rem',
-                right: '1.5rem',
-                background: '#F1F5F9',
-                border: 'none',
-                borderRadius: '50%',
-                width: '36px',
-                height: '36px',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                cursor: 'pointer'
-              }}
-            >
-              <X size={20} style={{ color: '#64748B' }} />
-            </button>
-
-            <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', marginBottom: '1.5rem' }}>
-              <div style={{
-                width: '56px',
-                height: '56px',
-                borderRadius: '16px',
-                backgroundColor: selectedService.bgColor,
-                color: selectedService.color,
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center'
-              }}>
-                <selectedService.icon size={30} />
-              </div>
-              <div>
-                <span className="badge-pill" style={{ fontSize: '0.75rem', padding: '0.2rem 0.6rem', marginBottom: '0.25rem' }}>
-                  {selectedService.badge}
-                </span>
-                <h3 style={{ fontSize: '1.5rem', fontWeight: 800, color: '#0F172A' }}>
-                  {selectedService.title}
-                </h3>
-              </div>
-            </div>
-
-            <p style={{ fontSize: '1.05rem', color: '#475569', lineHeight: 1.6, marginBottom: '1.5rem' }}>
-              {selectedService.shortDesc}
-            </p>
-
-            <div style={{
-              backgroundColor: '#F8FAFC',
-              borderRadius: '14px',
-              padding: '1.25rem',
-              border: '1px solid #E2E8F0',
-              marginBottom: '1.75rem'
-            }}>
-              <h4 style={{ fontSize: '0.95rem', fontWeight: 700, color: '#0F172A', marginBottom: '0.75rem' }}>
-                Key Capabilities & Deliverables:
-              </h4>
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '0.6rem' }}>
-                {selectedService.features.map((feat, idx) => (
-                  <div key={idx} style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', fontSize: '0.9rem', color: '#334155' }}>
-                    <CheckCircle2 size={16} style={{ color: '#10B981' }} />
-                    <span>{feat}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '1rem' }}>
-              <div>
-                <div style={{ fontSize: '0.8rem', color: '#64748B' }}>Expected Impact</div>
-                <div style={{ fontSize: '1.1rem', fontWeight: 800, color: '#10B981' }}>{selectedService.impact}</div>
-              </div>
-
-              <button 
-                onClick={() => {
-                  setSelectedService(null);
-                  onOpenDemoModal();
-                }}
-                className="btn-primary"
-              >
-                Build This For My Business <ArrowRight size={16} />
-              </button>
-            </div>
-
-          </div>
+            Discuss Your Specific Workflow <ArrowRight size={16} />
+          </button>
         </div>
-      )}
 
+      </div>
     </section>
   );
 }

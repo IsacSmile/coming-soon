@@ -1,162 +1,91 @@
-import React, { useState } from 'react';
-import { Layers, ArrowUpRight } from 'lucide-react';
+import React from 'react';
+import { Cpu, ShieldCheck, CheckCircle2, Zap, ArrowRightLeft } from 'lucide-react';
 
 export default function ToolShowcase() {
-  const [activeCategory, setActiveCategory] = useState('All');
-
   const tools = [
-    { name: 'OpenAI', category: 'LLMs & AI', badge: 'GPT-4o / O1', desc: 'Reasoning, text generation, & vision', color: '#10A37F' },
-    { name: 'Claude', category: 'LLMs & AI', badge: 'Sonnet 3.5', desc: 'Complex reasoning & code automation', color: '#F87171' },
-    { name: 'Gemini', category: 'LLMs & AI', badge: '1.5 Pro / Flash', desc: 'Multimodal 2M token context processing', color: '#38BDF8' },
-    { name: 'HubSpot', category: 'CRM & Sales', badge: 'CRM Sync', desc: 'Lead pipeline & deal stage triggers', color: '#FB923C' },
-    { name: 'Salesforce', category: 'CRM & Sales', badge: 'Enterprise CRM', desc: 'Account enrichment & automated follow-ups', color: '#38BDF8' },
-    { name: 'Slack', category: 'Communication', badge: 'Realtime Bot', desc: 'AI alerts, approvals, & internal bots', color: '#E879F9' },
-    { name: 'Zapier', category: 'Workflow', badge: '7,000+ Apps', desc: 'Instant multi-app webhooks & zaps', color: '#F87171' },
-    { name: 'Make', category: 'Workflow', badge: 'Advanced Scenarios', desc: 'Complex data routing & API loops', color: '#C084FC' },
-    { name: 'Notion', category: 'Database', badge: 'Knowledge Base', desc: 'RAG vector lookup & doc synchronization', color: '#E4E4E7' },
-    { name: 'Airtable', category: 'Database', badge: 'Relational DB', desc: 'Low-code tables & operational records', color: '#38BDF8' },
-    { name: 'Shopify', category: 'E-commerce', badge: 'Store Ops', desc: 'Order tracking, inventory & support bot', color: '#4ADE80' }
+    { name: 'n8n', desc: 'Self-hosted & cloud workflow orchestration engine', category: 'Workflow' },
+    { name: 'OpenAI (GPT-4o)', desc: 'Advanced LLM text generation & embeddings', category: 'AI Intelligence' },
+    { name: 'Claude 3.5 Sonnet', desc: 'Complex intent analysis & document reasoning', category: 'AI Intelligence' },
+    { name: 'Google Workspace', desc: 'Gmail, Sheets, Drive, Docs API integration', category: 'Productivity' },
+    { name: 'Slack API', desc: 'Real-time team notification & approval webhooks', category: 'Messaging' },
+    { name: 'HubSpot & Salesforce', desc: 'Bi-directional CRM contact & deal sync', category: 'CRM' },
+    { name: 'Airtable & Notion', desc: 'Structured database & internal wiki sync', category: 'Database' },
+    { name: 'WhatsApp Cloud API', desc: 'Official Meta automated message webhooks', category: 'Messaging' },
+    { name: 'Custom APIs & Webhooks', desc: 'REST, GraphQL, & Webhook payload bridges', category: 'Integrations' }
   ];
-
-  const categories = ['All', 'LLMs & AI', 'CRM & Sales', 'Workflow', 'Database', 'Communication', 'E-commerce'];
-
-  const filteredTools = activeCategory === 'All' 
-    ? tools 
-    : tools.filter(t => t.category === activeCategory);
 
   return (
     <section 
-      id="integrations" 
-      style={{ 
-        padding: '5.5rem 0', 
+      id="tech-stack" 
+      style={{
+        padding: '5.5rem 0',
         backgroundColor: '#09090B',
-        color: '#FFFFFF',
-        borderBottom: '1px solid #1E293B',
-        position: 'relative'
+        borderBottom: '1px solid rgba(255, 255, 255, 0.08)'
       }}
     >
       <div className="container">
         
-        {/* Section Header */}
-        <div style={{ textAlign: 'center', maxWidth: '750px', margin: '0 auto 3rem auto' }}>
-          <span style={{
-            fontSize: '0.82rem',
-            fontWeight: 800,
-            letterSpacing: '0.08em',
-            padding: '0.4rem 1.1rem',
-            borderRadius: '999px',
-            backgroundColor: 'rgba(141, 7, 7, 0.15)',
-            color: '#F87171',
-            border: '1px solid rgba(141, 7, 7, 0.35)',
-            textTransform: 'uppercase',
-            display: 'inline-block',
-            marginBottom: '1rem'
-          }}>
-            <Layers size={13} style={{ display: 'inline', marginRight: '0.3rem' }} /> ECOSYSTEM INTEGRATIONS
+        {/* Title */}
+        <div style={{ textAlign: 'center', maxWidth: '820px', margin: '0 auto 3.5rem auto' }}>
+          <span className="badge-pill" style={{ marginBottom: '0.85rem' }}>
+            INTEGRATION ECOSYSTEM
           </span>
 
-          <h2 style={{ fontSize: 'clamp(1.75rem, 3.2vw, 2.5rem)', fontWeight: 800, lineHeight: 1.2, marginBottom: '1rem' }}>
-            Seamless Integrations With Your Software Stack
+          <h2 
+            style={{
+              fontSize: 'clamp(1.8rem, 3.2vw, 2.5rem)',
+              fontWeight: 800,
+              color: '#FFFFFF',
+              marginBottom: '0.85rem',
+              letterSpacing: '-0.03em'
+            }}
+          >
+            Connect the Tools <span className="gradient-text-crimson">You Already Use.</span>
           </h2>
-          <p style={{ fontSize: '1rem', color: '#A1A1AA', lineHeight: 1.6 }}>
-            We connect custom AI models directly into your existing CRM, communication platforms, 
-            databases, and n8n workflow engines with zero disruption.
+
+          <p style={{ fontSize: '1.05rem', color: '#94A3B8', lineHeight: 1.6, maxWidth: '720px', margin: '0 auto' }}>
+            We don't force you onto new software. We build secure automation bridges between your existing business tools.
           </p>
         </div>
 
-        {/* Category Pills */}
-        <div style={{
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center',
-          gap: '0.5rem',
-          flexWrap: 'wrap',
-          marginBottom: '3rem'
-        }}>
-          {categories.map((cat, idx) => {
-            const isActive = activeCategory === cat;
-            return (
-              <button
-                key={idx}
-                onClick={() => setActiveCategory(cat)}
-                style={{
-                  padding: '0.45rem 1.1rem',
-                  borderRadius: '9999px',
-                  border: 'none',
-                  backgroundColor: isActive ? '#8D0707' : 'rgba(24, 24, 27, 0.8)',
-                  color: isActive ? '#FFFFFF' : '#A1A1AA',
-                  fontSize: '0.82rem',
-                  fontWeight: 600,
-                  cursor: 'pointer',
-                  boxShadow: isActive ? '0 0 15px rgba(141, 7, 7, 0.4)' : 'none',
-                  transition: 'all 0.2s ease'
-                }}
-              >
-                {cat}
-              </button>
-            );
-          })}
-        </div>
-
-        {/* Glassmorphism Tools Grid */}
-        <div style={{
-          display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fill, minmax(260px, 1fr))',
-          gap: '1.25rem'
-        }}>
-          {filteredTools.map((tool, idx) => (
-            <div
+        {/* 9 Tools Grid */}
+        <div 
+          style={{
+            display: 'grid',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))',
+            gap: '1.25rem',
+            maxWidth: '1180px',
+            margin: '0 auto'
+          }}
+        >
+          {tools.map((tool, idx) => (
+            <div 
               key={idx}
+              className="glass-card"
               style={{
-                backgroundColor: 'rgba(18, 18, 21, 0.75)',
-                backdropFilter: 'blur(20px)',
-                WebkitBackdropFilter: 'blur(20px)',
-                border: '1px solid rgba(255, 255, 255, 0.1)',
+                padding: '1.5rem',
                 borderRadius: '16px',
-                padding: '1.25rem 1.5rem',
+                backgroundColor: 'rgba(18, 18, 22, 0.8)',
                 display: 'flex',
                 flexDirection: 'column',
-                justifyContent: 'space-between',
-                boxShadow: '0 10px 30px -10px rgba(0, 0, 0, 0.5)',
-                transition: 'all 0.3s ease'
-              }}
-              onMouseEnter={(e) => {
-                e.currentTarget.style.borderColor = 'rgba(141, 7, 7, 0.5)';
-                e.currentTarget.style.transform = 'translateY(-2px)';
-              }}
-              onMouseLeave={(e) => {
-                e.currentTarget.style.borderColor = 'rgba(255, 255, 255, 0.1)';
-                e.currentTarget.style.transform = 'translateY(0)';
+                justifyContent: 'space-between'
               }}
             >
               <div>
-                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '0.75rem' }}>
-                  <span style={{ fontSize: '1.1rem', fontWeight: 800, color: '#FFFFFF' }}>
+                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '0.65rem' }}>
+                  <h3 style={{ fontSize: '1.1rem', fontWeight: 800, color: '#FFFFFF', margin: 0 }}>
                     {tool.name}
-                  </span>
-                  <span style={{
-                    fontSize: '10px',
-                    fontFamily: 'monospace',
-                    color: tool.color,
-                    backgroundColor: 'rgba(24, 24, 27, 0.9)',
-                    padding: '0.2rem 0.55rem',
-                    borderRadius: '6px',
-                    border: '1px solid rgba(255, 255, 255, 0.08)'
-                  }}>
-                    {tool.badge}
+                  </h3>
+                  <span style={{ fontSize: '0.68rem', fontFamily: 'var(--font-mono)', fontWeight: 700, color: '#F87171', backgroundColor: 'rgba(141, 7, 7, 0.15)', padding: '0.2rem 0.55rem', borderRadius: '6px' }}>
+                    {tool.category}
                   </span>
                 </div>
-                <p style={{ fontSize: '0.82rem', color: '#A1A1AA', lineHeight: 1.45, margin: 0 }}>
+
+                <p style={{ fontSize: '0.86rem', color: '#94A3B8', lineHeight: 1.5, margin: 0 }}>
                   {tool.desc}
                 </p>
               </div>
 
-              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginTop: '1.25rem', paddingTop: '0.75rem', borderTop: '1px solid rgba(255, 255, 255, 0.06)' }}>
-                <span style={{ fontSize: '11px', color: '#71717A', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
-                  {tool.category}
-                </span>
-                <ArrowUpRight size={13} color="#A1A1AA" />
-              </div>
             </div>
           ))}
         </div>

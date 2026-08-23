@@ -1,14 +1,17 @@
 import React, { useState } from 'react';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
-import ProblemSection from './components/ProblemSection';
 import Services from './components/Services';
+import QualificationSection from './components/QualificationSection';
 import WorkflowShowcase from './components/WorkflowShowcase';
 import BeforeAfterSection from './components/BeforeAfterSection';
 import AutomationLab from './components/AutomationLab';
-import Process from './components/Process';
 import WhyUsSection from './components/WhyUsSection';
+import MeetTeamSection from './components/MeetTeamSection';
+import SecurityDataSection from './components/SecurityDataSection';
 import ToolShowcase from './components/ToolShowcase';
+import Process from './components/Process';
+import RoiCalculatorSection from './components/RoiCalculatorSection';
 import FaqSection from './components/FaqSection';
 import AuditCtaSection from './components/AuditCtaSection';
 import Footer from './components/Footer';
@@ -23,7 +26,7 @@ export default function App() {
   return (
     <div className="thrine-media-app" style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column', position: 'relative', backgroundColor: '#09090B', overflowX: 'hidden' }}>
       
-      {/* Structured Data Schema for SEO */}
+      {/* Structured Data Schema for B2B Automation Studio */}
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -33,7 +36,7 @@ export default function App() {
             name: 'Thrine Media',
             url: 'https://thrine-media.vercel.app/',
             logo: 'https://thrine-media.vercel.app/logo.png',
-            description: 'We build custom AI + n8n automation systems that eliminate repetitive work, connect your existing tools, and help your team operate faster.',
+            description: 'Thrine Media builds custom AI + n8n automation systems that eliminate repetitive business work, connect existing tools, and improve operational workflows.',
             sameAs: []
           })
         }}
@@ -42,18 +45,18 @@ export default function App() {
       {/* Header Navigation */}
       <Navbar onOpenDemoModal={openDemoModal} />
 
-      {/* Main Homepage Sections (In Exact Prompt Order) */}
+      {/* High-Trust Conversion Journey */}
       <main style={{ flex: 1 }}>
         {/* 1. Hero */}
         <Hero onOpenDemoModal={openDemoModal} />
 
-        {/* 2. Business problems */}
-        <ProblemSection />
-
-        {/* 3. What we automate */}
+        {/* 2. What We Automate */}
         <Services onOpenDemoModal={openDemoModal} />
 
-        {/* 4. Automation in action */}
+        {/* 3. Who Is This For? */}
+        <QualificationSection onOpenDemoModal={openDemoModal} />
+
+        {/* 4. Automation in Action */}
         <WorkflowShowcase onOpenDemoModal={openDemoModal} />
 
         {/* 5. Before vs After */}
@@ -62,26 +65,35 @@ export default function App() {
         {/* 6. Automation Lab */}
         <AutomationLab onOpenDemoModal={openDemoModal} />
 
-        {/* 7. How it works */}
-        <Process />
-
-        {/* 8. Why Thrine Media */}
+        {/* 7. Why Should I Trust You? */}
         <WhyUsSection onOpenDemoModal={openDemoModal} />
 
-        {/* 9. Technology */}
+        {/* 8. Meet Thrine Media */}
+        <MeetTeamSection onOpenDemoModal={openDemoModal} />
+
+        {/* 9. Data & Security */}
+        <SecurityDataSection />
+
+        {/* 10. Technology */}
         <ToolShowcase />
 
-        {/* 10. FAQ */}
+        {/* 11. What Happens After You Contact Us? */}
+        <Process />
+
+        {/* 12. Is Automation Worth It? (ROI Calculator) */}
+        <RoiCalculatorSection onOpenDemoModal={openDemoModal} />
+
+        {/* 13. FAQ */}
         <FaqSection onOpenDemoModal={openDemoModal} />
 
-        {/* 11. Final CTA */}
+        {/* 14. Final Low-Risk CTA */}
         <AuditCtaSection onOpenDemoModal={openDemoModal} />
       </main>
 
-      {/* 12. Footer */}
+      {/* 15. Footer */}
       <Footer onOpenDemoModal={openDemoModal} />
 
-      {/* Booking Modal */}
+      {/* Audit Booking Modal */}
       <LeadCaptureModal isOpen={isDemoModalOpen} onClose={closeDemoModal} />
 
     </div>

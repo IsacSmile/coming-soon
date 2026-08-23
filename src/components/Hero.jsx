@@ -1,10 +1,9 @@
 import React, { useState, useEffect } from 'react';
-import { ArrowRight, Zap, CheckCircle2, UserCheck, Sparkles, Database, Mail, Bell, ShieldCheck } from 'lucide-react';
+import { ArrowRight, UserCheck, Sparkles, Zap, Database, Mail, Bell, ShieldCheck, CheckCircle2 } from 'lucide-react';
 
 export default function Hero({ onOpenDemoModal }) {
   const [activeNode, setActiveNode] = useState(1);
 
-  // Auto-cycle through the 6 hero workflow nodes
   useEffect(() => {
     const interval = setInterval(() => {
       setActiveNode((prev) => (prev % 6) + 1);
@@ -14,8 +13,8 @@ export default function Hero({ onOpenDemoModal }) {
 
   const heroNodes = [
     { id: 1, label: 'NEW LEAD', sub: 'Inbound Webhook', icon: UserCheck, status: 'Received' },
-    { id: 2, label: 'AI ANALYSIS', sub: 'Claude 3.5 Sonnet', icon: Sparkles, status: 'Processing' },
-    { id: 3, label: 'LEAD SCORING', sub: 'Intent Engine', icon: Zap, status: 'Scored 98/100' },
+    { id: 2, label: 'AI ENRICHMENT', sub: 'Clearbit / API', icon: Sparkles, status: 'Enriched' },
+    { id: 3, label: 'QUALIFICATION', sub: 'Claude 3.5 Sonnet', icon: Zap, status: 'Score 98/100' },
     { id: 4, label: 'CRM', sub: 'HubSpot / Salesforce', icon: Database, status: 'Synced' },
     { id: 5, label: 'PERSONALIZED EMAIL', sub: 'Resend API', icon: Mail, status: 'Sent Instant' },
     { id: 6, label: 'SALES NOTIFICATION', sub: 'Slack / WhatsApp', icon: Bell, status: 'Rep Alerted' }
@@ -34,7 +33,6 @@ export default function Hero({ onOpenDemoModal }) {
       }}
       className="subtle-cyber-grid"
     >
-      {/* Background Ambient Glow */}
       <div 
         style={{
           position: 'absolute',
@@ -51,7 +49,7 @@ export default function Hero({ onOpenDemoModal }) {
 
       <div className="container" style={{ position: 'relative', zIndex: 1 }}>
         
-        {/* Top Hero Headline & Copy */}
+        {/* Top Headline & Copy */}
         <div style={{ textAlign: 'center', maxWidth: '880px', margin: '0 auto 3.5rem auto' }}>
           
           <div style={{ display: 'inline-block', marginBottom: '1.25rem' }}>
@@ -61,7 +59,6 @@ export default function Hero({ onOpenDemoModal }) {
             </span>
           </div>
 
-          {/* Exact Prompt Headline */}
           <h1 
             style={{
               fontSize: 'clamp(2.4rem, 4.8vw, 3.8rem)',
@@ -76,7 +73,6 @@ export default function Hero({ onOpenDemoModal }) {
             <span className="gradient-text-crimson">Slows Your Business Down.</span>
           </h1>
 
-          {/* Exact Prompt Supporting Copy */}
           <p 
             style={{
               fontSize: 'clamp(1.05rem, 1.8vw, 1.25rem)',
@@ -90,7 +86,6 @@ export default function Hero({ onOpenDemoModal }) {
             connect your existing tools, and help your team operate faster.
           </p>
 
-          {/* Exact Prompt CTAs */}
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '1rem', flexWrap: 'wrap', marginBottom: '1.75rem' }}>
             <button 
               onClick={onOpenDemoModal}
@@ -109,12 +104,13 @@ export default function Hero({ onOpenDemoModal }) {
             </a>
           </div>
 
-          {/* Exact Prompt Supporting Line */}
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.6rem', fontSize: '0.85rem', color: '#64748B', fontWeight: 600, flexWrap: 'wrap' }}>
             <ShieldCheck size={16} style={{ color: '#10B981' }} />
-            <span>AI + n8n automation</span>
-            <span style={{ opacity: 0.4 }}>•</span>
             <span>Custom workflows</span>
+            <span style={{ opacity: 0.4 }}>•</span>
+            <span>AI automation</span>
+            <span style={{ opacity: 0.4 }}>•</span>
+            <span>n8n integrations</span>
             <span style={{ opacity: 0.4 }}>•</span>
             <span>Business process automation</span>
           </div>
@@ -136,7 +132,7 @@ export default function Hero({ onOpenDemoModal }) {
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
               <div style={{ width: '9px', height: '9px', borderRadius: '50%', backgroundColor: '#10B981', boxShadow: '0 0 10px #10B981' }} />
               <span style={{ fontSize: '0.82rem', fontWeight: 800, fontFamily: 'var(--font-mono)', color: '#F8FAFC' }}>
-                AUTOMATION PIPELINE RUNNING • n8n ENGINE
+                LIVE SYSTEM ARCHITECTURE • n8n ENGINE
               </span>
             </div>
 
@@ -145,13 +141,11 @@ export default function Hero({ onOpenDemoModal }) {
             </span>
           </div>
 
-          {/* 6 Connected Nodes Layout */}
           <div 
             style={{
               display: 'grid',
               gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))',
-              gap: '0.85rem',
-              position: 'relative'
+              gap: '0.85rem'
             }}
           >
             {heroNodes.map((node) => {
@@ -200,7 +194,7 @@ export default function Hero({ onOpenDemoModal }) {
           <div style={{ marginTop: '1.5rem', backgroundColor: '#09090B', borderRadius: '10px', padding: '0.85rem 1.1rem', border: '1px solid rgba(255, 255, 255, 0.08)', display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '0.5rem', fontSize: '0.8rem' }}>
             <div style={{ color: '#94A3B8', display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
               <CheckCircle2 size={15} style={{ color: '#10B981' }} />
-              <span>Full Flow: <strong>NEW LEAD ➔ AI ANALYSIS ➔ LEAD SCORING ➔ CRM ➔ PERSONALIZED EMAIL ➔ SALES NOTIFICATION</strong></span>
+              <span>Full Flow: <strong>NEW LEAD ➔ AI ENRICHMENT ➔ QUALIFICATION ➔ CRM ➔ PERSONALIZED EMAIL ➔ SALES NOTIFICATION</strong></span>
             </div>
           </div>
 

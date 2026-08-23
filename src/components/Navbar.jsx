@@ -59,10 +59,30 @@ export default function Navbar({ onOpenDemoModal }) {
       >
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', width: '100%' }}>
           
-          {/* Brand Logo with Crimson Glitch Text */}
-          <a href="#" style={{ display: 'flex', alignItems: 'center', textDecoration: 'none' }}>
-            <GlitchText text="THRINE MEDIA" />
-          </a>
+          {/* Brand Logo with Crimson Glitch Text & Status */}
+          <div style={{ display: 'flex', alignItems: 'center', gap: '1.25rem' }}>
+            <a href="#" style={{ display: 'flex', alignItems: 'center', textDecoration: 'none' }}>
+              <GlitchText text="THRINE MEDIA" />
+            </a>
+            
+            <div className="system-status-pill" style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: '0.4rem',
+              padding: '0.2rem 0.65rem',
+              borderRadius: '9999px',
+              backgroundColor: 'rgba(16, 185, 129, 0.1)',
+              border: '1px solid rgba(16, 185, 129, 0.3)',
+              fontSize: '0.65rem',
+              fontWeight: 700,
+              fontFamily: 'var(--font-mono)',
+              color: '#34D399',
+              letterSpacing: '0.04em'
+            }}>
+              <span className="pulse-dot-emerald"></span>
+              <span>AI MATRIX 99.98%</span>
+            </div>
+          </div>
 
           {/* Desktop Nav Links */}
           <nav className="desktop-nav" style={{ display: 'flex', alignItems: 'center', gap: '1.75rem' }}>
